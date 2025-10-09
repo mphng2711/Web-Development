@@ -1,0 +1,136 @@
+<html>
+    <head>
+        <title>Home - Minh Phương</title>
+        <style>
+            h1{
+               font-size: large;
+               font-weight: bold;
+               font-family: 'Times New Roman'; 
+            }
+            td{
+               font-family: 'Times New Roman'; 
+            }
+        </style>
+    </head>
+    <body style="background-color: #ccffff;">
+        <p align="center">
+            <img src="DeLong.jpg"/>
+        </p>
+        <h1>Travel Expense Report</h1>
+        <hr/>
+        <form>
+            <table>
+                <tr>
+                    <td>1) First Name:</td>
+                    <td>
+                        <input type="text" name="first_name" id="first_name"/>
+                    </td>
+                    <td>Last Name:</td>
+                    <td>
+                        <input type="text" name="last_name" id="last_name"/>
+                    </td>
+                </tr>
+                <tr>
+                    <td>2) Social Security Number:</td>
+                    <td>
+                        <input type="number" name="number" id="number"/>
+                    </td>
+                </tr>
+                <tr>
+                    <td>3) Department</td>
+                    <td>
+                        <select name="department" id="department">
+                            <option>Accounting</option>
+                            <option>Finance</option>
+                            <option>Human Resources</option>
+                            <option>Marketing</option>
+                            <option>Operations</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="4">4) Describe the purpose of your trip.</td>
+                </tr>
+                <tr>
+                    <td colspan="4">
+                    <textarea name="purpose" id="purpose" cols="60" rows="4"></textarea>
+                    </td>
+                </tr>
+                <tr>
+                    <td>5) Itemize your travel expenses</td>
+                </tr>
+                <tr>
+                    <table cellspacing="1" cellpadding="1" border="1">
+                        <thead align="center">
+                            <tr>
+                                <th>Date</th>
+                                <th>Description</th>
+                                <th>Category</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <input type="date" name="date1" id="date1"/>
+                                </td>
+                                <td>
+                                    <input type="text" name="description1" id="description1" style="width: 200px;"/>
+                                </td>
+                                <td>
+                                    <select name="category1" id="category1">
+                                        <option>Meal</option>
+                                        <option>Transport</option>
+                                        <option>Hotel</option>
+                                        <option>Other</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <input type="number" name="amount1" id="amount1" style="width: 80px;"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input type="date" name="date2" id="date2"/>
+                                </td>
+                                <td>
+                                    <input type="text" name="description2" id="description2" style="width: 200px;"/>
+                                </td>
+                                <td>
+                                    <select name="category2" id="category2">
+                                        <option>Meal</option>
+                                        <option>Transport</option>
+                                        <option>Hotel</option>
+                                        <option>Other</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <input type="number" name="amount2" id="amount2" style="width: 80px;"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input type="date" name="date3" id="date3"/>
+                                </td>
+                                <td>
+                                    <input type="text" name="description3" id="description3" style="width: 200px;"/>
+                                </td>
+                                <td>
+                                    <select name="category3" id="category3">
+                                        <option>Meal</option>
+                                        <option>Transport</option>
+                                        <option>Hotel</option>
+                                        <option>Other</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <input type="number" name="amount3" id="amount3" style="width: 80px;"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </tr>
+            </table>
+        </form>
+    </body>
+</html>
