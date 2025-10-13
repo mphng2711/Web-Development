@@ -1,0 +1,89 @@
+<html>
+<head>
+  <title>Home - Minh Phương</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fff;
+      padding: 40px;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+
+    form {
+      width: 400px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    textarea {
+      height: 120px;
+      resize: none;
+    }
+
+    button {
+      background-color: #8a1538;
+      color: white;
+      border: none;
+      padding: 8px 20px;
+      font-size: 14px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #a01a44;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Contact the editorial office</h2>
+
+  <form action="result.html" method="GET">
+    <label for="fullname">Full name</label>
+    <input type="text" id="fullname" name="fullname" required>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="sendto">Send to</label>
+    <select id="sendto" name="sendto" required>
+      <option value="Editorial board">Editorial board</option>
+      <option value="News Department">News Department</option>
+      <option value="Board of Perspectives">Board of Perspectives</option>
+      <option value="World Board">World Board</option>
+      <option value="Business Department">Business Department</option>
+    </select>
+
+    <label for="title">Title</label>
+    <input type="text" id="title" name="title">
+
+    <label for="content">Content</label>
+    <textarea id="content" name="content"></textarea>
+
+    <button type="submit">Send</button>
+  </form>
+
+</body>
+</html>
+

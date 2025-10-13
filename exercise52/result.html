@@ -1,0 +1,52 @@
+<html>
+<head>
+  <title>Contact Form Result - Minh Phương</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+    }
+
+    h2 {
+      color: #8a1538;
+    }
+
+    .result {
+      background-color: #f8f8f8;
+      padding: 20px;
+      border-radius: 8px;
+      width: 400px;
+    }
+
+    p {
+      margin: 8px 0;
+    }
+
+    strong {
+      color: #333;
+    }
+  </style>
+  
+</head>
+<body>
+
+  <h2>Contact Form Result</h2>
+
+  <div class="result" id="resultBox"></div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const resultBox = document.getElementById("resultBox");
+
+    let html = `
+      <p><strong>Full name:</strong> ${params.get("fullname") || ""}</p>
+      <p><strong>Email:</strong> ${params.get("email") || ""}</p>
+      <p><strong>Send to:</strong> ${params.get("sendto") || ""}</p>
+      <p><strong>Title:</strong> ${params.get("title") || ""}</p>
+      <p><strong>Content:</strong> ${params.get("content") || ""}</p>
+    `;
+
+    resultBox.innerHTML = html;
+  </script>
+
+</body>
+</html>
