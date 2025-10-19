@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Thanh toán</title>
+    <style>
+      body {
+        font-family: 'Montserrat', sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #feffef;
+        color: #333;
+      }
+
+      header {
+        position: sticky; top: 0; z-index: 1000;
+        background-color: #1935E1; height: 60px;
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 0 20px;
+      }
+      .nav-left { display: flex; gap: 20px; }
+      .nav-left a { color: #fff; text-decoration: none; font-weight: 500; font-size: 1rem; }
+      .nav-left a:hover { text-decoration: underline; }
+      .logo-center { display: flex; justify-content: center; align-items: center; flex: 1; }
+      .logo-center img { height: 40px; }
+
+      h2 { color: #1935E1; margin-bottom: 10px; }
+
+      .section {
+        background-color: #fff;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        border: 1px solid #f5f5dc;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 15px;
+        margin-bottom: 25px;
+      }
+
+      table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+      th, td { border-bottom: 1px solid #ddd; padding: 10px; text-align: left; }
+      th { background-color: #fff8f0; color: #1a1a1a; }
+
+      .summary-row { display: flex; justify-content: space-between; margin-top: 6px; }
+      .summary-row.total { font-weight: 700; font-size: 1.05rem; }
+
+      .cta-button {
+        background-color: #1935E1; color: white; border: none; padding: 14px 32px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 16px; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      }
+      .cta-button:hover { background-color: #9F4E6E; transform: scale(1.03); }
+
+      footer { text-align: center; padding: 20px; background: #eee; }
+
+      .empty { color: #540D3E; }
+
+      .item-line { display: flex; align-items: center; gap: 10px; }
+      .item-line img { width: 48px; height: 48px; border-radius: 6px; object-fit: cover; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="nav-left">
+        <a href="cart.html" data-transition>Giỏ hàng</a>
+        <a href="#services" data-transition>Dịch vụ</a>
+        <a href="#products" data-transition>Sản phẩm</a>
+      </div>
+      <div class="logo-center">
+        <img src="images/nail logo-01.png" alt="Logo" />
+      </div>
+    </header>
+
+    <div class="section">
+      <h2>💳 Thanh toán</h2>
+      <div id="payment-content"></div>
+    </div>
+
+    <footer>
+      <p>&copy; Nailistas Việt Nam | <a href="#" data-transition>Liên hệ</a></p>
+    </footer>
+
+    <script>
+      (function() {
+        function formatVNCurrency(amount) {
+          const safe = Number.isFinite(amount) ? amount : 0;
+          return new Intl.NumberFormat('vi-VN').format(Math.max(0, Math.round(safe))) + '₫';
+        }
+
+        function renderEmpty(container) {
+          container.innerHTML = `
+            <p class="empty">Chưa có dữ liệu đơn hàng. Vui lòng quay lại <a href="cart.html">giỏ hàng</a>.</p>
+          `;
+        }
+
+        function renderPaymentSummary(container, data) {
+          const rows = (data.items || []).map(item => `
+            <tr>
+              <td>
+                <div class="item-line">
+                  ${item.imageSrc ? `<img src="${item.imageSrc}" alt="">` : ''}
+                  <div>
+                    <div style="font-weight:600;">${item.name || ''}</div>
+                    <div style="color:#666; font-size:13px;">${item.size || ''}</div>
+                  </div>
+                </div>
+              </td>
+              <td>${formatVNCurrency(item.unitPrice || 0)}</td>
+              <td>${item.quantity || 0}</td>
+              <td style="font-weight:600;">${formatVNCurrency(item.lineTotal || 0)}</td>
+            </tr>
+          `).join('');
+
+          container.innerHTML = `
+            <div class="section" style="padding:0; border:none; box-shadow:none; margin:0;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Sản phẩm</th>
+                    <th>Đơn giá</th>
+                    <th>Số lượng</th>
+                    <th>Thành tiền</th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+
+            <div class="section" id="summary-box">
+              <h2>📦 Tóm tắt</h2>
+              <div class="summary-row"><span>Tạm tính</span><span>${formatVNCurrency(data.subtotal || 0)}</span></div>
+              <div class="summary-row"><span>Phí vận chuyển</span><span>${formatVNCurrency(data.shipping || 0)}</span></div>
+              <div class="summary-row total"><span>Tổng cộng</span><span>${formatVNCurrency(data.total || 0)}</span></div>
+              <div style="margin-top:12px; display:flex; gap:10px;">
+                <button class="cta-button" onclick="alert('Thanh toán demo!')">Tiến hành thanh toán</button>
+                <a href="cart.html" class="cta-button" style="text-decoration:none; display:inline-flex; align-items:center;">↩ Quay lại giỏ hàng</a>
+              </div>
+            </div>
+          `;
+        }
+
+        const container = document.getElementById('payment-content');
+        let data = null;
+        try {
+          data = JSON.parse(localStorage.getItem('checkoutData') || 'null');
+        } catch (e) {
+          data = null;
+        }
+
+        if (!data || !Array.isArray(data.items) || data.items.length === 0) {
+          renderEmpty(container);
+        } else {
+          renderPaymentSummary(container, data);
+        }
+      })();
+    </script>
+  </body>
+</html>
