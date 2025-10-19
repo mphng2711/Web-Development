@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Giỏ hàng của bạn</title>
+    <style>
+      body {
+        font-family: 'Montserrat', sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #feffef;
+        color: #333;
+      }
+
+      header {
+        position: sticky; top: 0; z-index: 1000;
+        background-color: #1935E1; height: 60px;
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 0 20px;
+      }
+      .nav-left { display: flex; gap: 20px; }
+      .nav-left a { color: #fff; text-decoration: none; font-weight: 500; font-size: 1rem; }
+      .nav-left a:hover { text-decoration: underline; }
+      .logo-center { display: flex; justify-content: center; align-items: center; flex: 1; }
+      .logo-center img { height: 40px; }
+
+      h2 {
+        color: #1935E1;
+        margin-bottom: 10px;
+      }
+
+      .section {
+        background-color: #fff;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        border: 1px solid #f5f5dc;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 15px;
+        margin-bottom: 25px;
+      }
+
+      .info-text { color: #540D3E; }
+
+      .cta-button {
+        background-color: #1935E1;
+        color: white;
+        border: none;
+        padding: 14px 32px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 16px;
+        transition: 0.3s;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      }
+
+      .cta-button:hover {
+        background-color: #9F4E6E;
+        transform: scale(1.03);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+      }
+
+      th, td {
+        border-bottom: 1px solid #ddd;
+        padding: 10px;
+        text-align: left;
+      }
+
+      th {
+        background-color: #fff8f0;
+        color: #1a1a1a;
+      }
+
+      .cart-item {
+        display: flex;
+        align-items: flex-start;
+        background-color: #fff;
+        padding: 15px;
+        margin-bottom: 15px;
+        border: 1px solid #f5f5dc;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        position: relative;
+      }
+
+      .cart-img {
+        width: 80px;
+        height: 80px;
+        border-radius: 8px;
+        object-fit: cover;
+        margin-right: 15px;
+      }
+
+      .cart-details { flex: 1; }
+
+      .cart-name {
+        font-weight: bold;
+        color: #1a1a1a;
+        font-size: 14px;
+        margin: 0 0 5px 0;
+        line-height: 1.4;
+      }
+
+      .cart-size {
+        background-color: #fff8f0;
+        border-radius: 6px;
+        padding: 3px 8px;
+        font-size: 13px;
+        color: #333;
+      }
+
+      .quantity-box {
+        display: flex;
+        align-items: center;
+        margin-top: 8px;
+      }
+
+      .qty-btn {
+        width: 28px;
+        height: 28px;
+        background-color: #fff;
+        border: 1px solid #ccc;
+        cursor: pointer;
+        font-size: 18px;
+        line-height: 1;
+      }
+
+      .qty-input {
+        width: 48px;
+        text-align: center;
+        border: 1px solid #ccc;
+        height: 28px;
+        margin: 0 5px;
+        border-radius: 2px;
+      }
+
+      .cart-item-footer {
+        display: flex; align-items: center; justify-content: space-between; margin-top: 8px;
+      }
+
+      .cart-price { text-align: right; min-width: 80px; }
+      .cart-item-price { font-weight: 600; color: #333; }
+      .old-price { font-size: 13px; color: #888; text-decoration: line-through; margin: 2px 0 0 0; }
+
+      .remove-btn {
+        position: absolute;
+        right: 10px;
+        top: 10px;
+        background: none;
+        border: none;
+        color: #333;
+        font-size: 20px;
+        cursor: pointer;
+        transition: color 0.2s;
+      }
+      .remove-btn:hover { color: #9F4E6E; }
+
+      footer { text-align: center; padding: 20px; background: #eee; }
+
+      /* Summary */
+      .summary-row { display: flex; justify-content: space-between; margin-top: 6px; }
+      .summary-row.total { font-weight: 700; font-size: 1.05rem; }
+      .summary-note { font-size: 12px; color: #666; margin-top: 6px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="nav-left">
+        <a href="#" data-transition>Blog</a>
+        <a href="#services" data-transition>Dịch vụ</a>
+        <a href="#products" data-transition>Sản phẩm</a>
+      </div>
+      <div class="logo-center">
+        <img src="images/nail logo-01.png" alt="Logo" />
+      </div>
+    </header>
+
+    <div class="section">
+      <h2>🛒 Giỏ hàng của bạn</h2>
+
+      <div id="cart-items">
+        <div class="cart-item">
+          <img src="images/nailbox1.jpg" alt="Sản phẩm" class="cart-img" />
+          <div class="cart-details">
+            <p class="cart-name">Nailbox no.1</p>
+            <span class="cart-size">1 Miếng</span>
+
+            <div class="quantity-box">
+              <button class="qty-btn" data-action="decrement" aria-label="Giảm số lượng">−</button>
+              <input type="number" value="1" min="1" step="1" class="qty-input" inputmode="numeric" />
+              <button class="qty-btn" data-action="increment" aria-label="Tăng số lượng">+</button>
+            </div>
+
+            <div class="cart-item-footer">
+              <span class="cart-item-price">75.000₫</span>
+              <button class="remove-btn" aria-label="Xóa sản phẩm">🗑️ Xóa</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="section" id="cart-summary">
+      <h2>📦 Tóm tắt đơn hàng</h2>
+      <div class="summary-row"><span>Tạm tính</span><span id="subtotal">0₫</span></div>
+      <div class="summary-row"><span>Phí vận chuyển</span><span id="shipping">0₫</span></div>
+      <div class="summary-row total"><span>Tổng cộng</span><span id="grand-total">0₫</span></div>
+      <p class="summary-note">Giá đã bao gồm VAT nếu có.</p>
+    </div>
+
+    <div class="section">
+      <h2>📝 Ghi chú đơn hàng</h2>
+      <p class="info-text">Nếu bạn có yêu cầu đặc biệt về đơn hàng (ví dụ: thời gian giao, ghi chú cho shipper...), hãy nhập vào ô bên dưới:</p>
+      <textarea placeholder="Nhập ghi chú của bạn tại đây..."
+        style="
+          width:100%;
+          height:100px;
+          border:1px solid #f5f5dc;
+          border-radius:8px;
+          padding:10px;
+          font-family:'Arial',sans-serif;
+          font-size:15px;
+          color:#333;
+          background-color:#fff8f0;
+          resize: vertical;
+        "></textarea>
+    </div>
+
+    <div style="margin:15px;">
+      <label style="font-weight:bold; color:#1a1a1a;">
+        <input type="checkbox" style="margin-right:6px;">Thông tin xuất hoá đơn
+      </label>
+    </div>
+
+    <div class="section" style="display:flex; gap:12px; align-items:center; justify-content:space-between;">
+      <a href="payment.html" id="checkout-link">
+        <button class="cta-button" id="checkout-button">THANH TOÁN NGAY</button>
+      </a>
+      <p style="margin:0;">
+        <a href="#" style="color:#1a1a1a; text-decoration:none; font-size:14px;">
+          <span style="color:#1935E1;">↩</span> Tiếp tục mua hàng
+        </a>
+      </p>
+    </div>
+
+    <footer>
+      <p>&copy; Nailistas Việt Nam | <a href="#" data-transition>Liên hệ</a></p>
+    </footer>
+
+    <script>
+      (function() {
+        function formatVNCurrency(amount) {
+          const safe = Number.isFinite(amount) ? amount : 0;
+          return new Intl.NumberFormat('vi-VN').format(Math.max(0, Math.round(safe))) + '₫';
+        }
+
+        function parseCurrencyToNumber(value) {
+          if (!value) return 0;
+          const digits = String(value).replace(/[^\d]/g, '');
+          return digits ? parseInt(digits, 10) : 0;
+        }
+
+        function getQuantity(cartItem) {
+          const input = cartItem.querySelector('.qty-input');
+          const val = parseInt(input.value, 10);
+          return Number.isNaN(val) || val < 1 ? 1 : val;
+        }
+
+        function getUnitPrice(cartItem) {
+          const cached = cartItem.getAttribute('data-unit-price');
+          if (cached) return parseInt(cached, 10) || 0;
+          const priceEl = cartItem.querySelector('.cart-item-price');
+          const unit = parseCurrencyToNumber(priceEl?.textContent || '0');
+          cartItem.setAttribute('data-unit-price', String(unit));
+          return unit;
+        }
+
+        function updateItemLineTotal(cartItem) {
+          const unit = getUnitPrice(cartItem);
+          const qty = getQuantity(cartItem);
+          const priceEl = cartItem.querySelector('.cart-item-price');
+          if (priceEl) priceEl.textContent = formatVNCurrency(unit * qty);
+        }
+
+        function recalcTotals() {
+          const items = Array.from(document.querySelectorAll('.cart-item'));
+          const subtotal = items.reduce((sum, item) => sum + getUnitPrice(item) * getQuantity(item), 0);
+          const shipping = 0; // cập nhật nếu có tính phí ship
+          const total = subtotal + shipping;
+
+          const subtotalEl = document.getElementById('subtotal');
+          const shippingEl = document.getElementById('shipping');
+          const grandEl = document.getElementById('grand-total');
+          if (subtotalEl) subtotalEl.textContent = formatVNCurrency(subtotal);
+          if (shippingEl) shippingEl.textContent = formatVNCurrency(shipping);
+          if (grandEl) grandEl.textContent = formatVNCurrency(total);
+
+          return { subtotal, shipping, total };
+        }
+
+        function saveCheckoutData() {
+          const items = Array.from(document.querySelectorAll('.cart-item')).map((item) => {
+            const name = (item.querySelector('.cart-name')?.textContent || '').trim();
+            const size = (item.querySelector('.cart-size')?.textContent || '').trim();
+            const quantity = getQuantity(item);
+            const unitPrice = getUnitPrice(item);
+            const imageSrc = item.querySelector('img')?.getAttribute('src') || '';
+            const lineTotal = unitPrice * quantity;
+            return { name, size, quantity, unitPrice, lineTotal, imageSrc };
+          });
+          const totals = recalcTotals();
+          const payload = {
+            items,
+            subtotal: totals.subtotal,
+            shipping: totals.shipping,
+            total: totals.total,
+            currency: 'VND',
+            locale: 'vi-VN',
+            savedAt: new Date().toISOString(),
+          };
+          try {
+            localStorage.setItem('checkoutData', JSON.stringify(payload));
+          } catch (e) {
+            // no-op if storage blocked
+          }
+          return payload;
+        }
+
+        // Event delegation for qty buttons
+        document.addEventListener('click', function (event) {
+          const btn = event.target.closest('.qty-btn');
+          if (!btn) return;
+          const box = btn.closest('.quantity-box');
+          const input = box?.querySelector('.qty-input');
+          const cartItem = btn.closest('.cart-item');
+          if (!input || !cartItem) return;
+
+          const current = parseInt(input.value, 10);
+          const safeCurrent = Number.isNaN(current) ? 1 : current;
+          if (btn.dataset.action === 'increment') {
+            input.value = String(safeCurrent + 1);
+          } else {
+            input.value = String(Math.max(1, safeCurrent - 1));
+          }
+
+          updateItemLineTotal(cartItem);
+          recalcTotals();
+        });
+
+        // Validate and react on manual qty change
+        document.addEventListener('input', function (event) {
+          const qtyInput = event.target.closest('.qty-input');
+          if (!qtyInput) return;
+          const cartItem = qtyInput.closest('.cart-item');
+          if (!cartItem) return;
+
+          let val = parseInt(qtyInput.value, 10);
+          if (Number.isNaN(val) || val < 1) val = 1;
+          qtyInput.value = String(val);
+          updateItemLineTotal(cartItem);
+          recalcTotals();
+        });
+
+        // Remove item
+        document.addEventListener('click', function (event) {
+          const removeButton = event.target.closest('.remove-btn');
+          if (!removeButton) return;
+          const cartItem = removeButton.closest('.cart-item');
+          if (cartItem) {
+            cartItem.remove();
+            recalcTotals();
+          }
+        });
+
+        // Save on checkout click
+        const checkoutLink = document.getElementById('checkout-link');
+        const checkoutBtn = document.getElementById('checkout-button');
+        function handleCheckoutClick() {
+          saveCheckoutData();
+        }
+        if (checkoutLink) checkoutLink.addEventListener('click', handleCheckoutClick, { capture: true });
+        if (checkoutBtn) checkoutBtn.addEventListener('click', handleCheckoutClick, { capture: true });
+
+        // Initialize prices on first load
+        document.addEventListener('DOMContentLoaded', function () {
+          document.querySelectorAll('.cart-item').forEach(updateItemLineTotal);
+          recalcTotals();
+        });
+
+        // Immediate init in case DOMContentLoaded already fired
+        document.querySelectorAll('.cart-item').forEach(updateItemLineTotal);
+        recalcTotals();
+      })();
+    </script>
+  </body>
+</html>
